@@ -2,8 +2,7 @@
 
 <nav class="mt-2" aria-label="Main navigation">
     <ul id="navigation" class="nav sidebar-menu flex-column"
-        data-lte-toggle="treeview" data-accordion="@(Accordion ? "true" : "false")"
-        role="menu">
+        data-lte-toggle="treeview" data-accordion="@(Accordion ? "true" : "false")">
         @foreach (var item in Items)
         {
             <SidebarNavItem Item="item" CurrentPath="@CurrentPath" />

@@ -26,9 +26,10 @@
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <Routes @rendermode="InteractiveServer" />
 
-    <script src="_framework/blazor.web.js"></script>
-    @* Bootstrap bundle + AdminLTE JS, from the RCL. *@
+    @* Bootstrap bundle + AdminLTE JS, from the RCL. Before blazor.web.js, so their
+       click handlers cancel href="#" toggles before Blazor sees the click. *@
     <AdminLteScripts />
+    <script src="_framework/blazor.web.js"></script>
 
     @* CDN plugin libraries + the demo interop module for the JS-plugin pages. *@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js" integrity="sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=" crossorigin="anonymous"></script>

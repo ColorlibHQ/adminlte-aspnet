@@ -1,6 +1,6 @@
 @* The full AdminLTE app shell: topbar + sidebar + content + footer.
    Reads AdminLteOptions for branding/menu and the current path for active state.
-   Re-initialises AdminLTE's JS plugins after each interactive render. *@
+   Re-runs AdminLTE's setup once the layout becomes interactive. *@
 @implements IAsyncDisposable
 @inject IOptions<AdminLteOptions> Options
 @inject IMenuService MenuService
@@ -81,6 +81,7 @@
     private IReadOnlyList<MenuItem> _menu = Array.Empty<MenuItem>();
     private CommandPalette? _palette;
     private IJSObjectReference? _module;
+    private bool _navigated;
 
     /// <summary>
     /// Optional principal used to filter the menu/palette to authorized items.
@@ -101,10 +102,20 @@
         {
             _module = await JS.InvokeAsync<IJSObjectReference>(
                 "import", "./_content/ColorlibHQ.AdminLTE.AspNetCore/js/adminlte-blazor.js");
-        }
-        // Re-bind AdminLTE plugins to the freshly rendered DOM on every render.
-        if (_module is not null)
+            // The interactive render replaced the prerendered layout that AdminLTE set up on
+            // DOMContentLoaded (sidebar overlay, push-menu state, scrollbar). Set it up again.
             await _module.InvokeVoidAsync("initAdminLte");
+        }
+        else if (_module is not null)
+        {
+            // Later renders patch the same elements; only restore the scrollbar if it was lost.
+            await _module.InvokeVoidAsync("refreshAdminLte");
+            if (_navigated)
+            {
+                _navigated = false;
+                await _module.InvokeVoidAsync("closeSidebarOnMobile");
+            }
+        }
     }
 
     private Task OpenPaletteAsync() => _palette?.OpenPalette() ?? Task.CompletedTask;
@@ -112,6 +123,7 @@
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         UpdateCurrentPath();
+        _navigated = true;
         InvokeAsync(StateHasChanged);
     }
 
