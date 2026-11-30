@@ -35,7 +35,8 @@ else
 {
     <li class="nav-item">
         <a href="@Item.ResolvedHref" target="@Item.Target"
-           class="nav-link @(IsActive(Item) ? "active" : null)">
+           class="nav-link @(IsActive(Item) ? "active" : null)"
+           aria-current="@(IsActive(Item) ? "page" : null)">
             @if (!string.IsNullOrEmpty(Item.Icon))
             {
                 <i class="nav-icon @Item.Icon @(string.IsNullOrEmpty(Item.IconColor) ? null : $"text-{Item.IconColor}")"></i>

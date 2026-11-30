@@ -6,6 +6,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-30
+
+### Fixed
+
+- **The Blazor glue called AdminLTE functions that don't exist.** `adminlte-blazor.js`
+  called `Treeview.init`, `PushMenu.init` and `CardWidget.init`, which AdminLTE 4
+  doesn't have, so nothing was re-initialised after Blazor replaced the prerendered
+  layout. On phones, tapping outside the open sidebar no longer closed it. The glue now
+  calls `adminlte.initialize()`, which removes the previous run's listeners before it
+  runs again, and recreates the sidebar's OverlayScrollbars instance when a DOM patch
+  removed it. `DashboardLayout` runs it once after the first interactive render
+  instead of on every render.
+- **Statically rendered pages lost AdminLTE's setup after enhanced navigation.**
+  `<AdminLteScripts />` now also loads `adminlte-blazor.js` as a module, which re-runs
+  the setup on Blazor's `enhancedload` event.
+- **Menu groups and dropdowns could navigate to the home page.** With
+  `blazor.web.js` loaded first, Blazor treated clicks on `href="#"` toggles as
+  navigation to `/` (via `<base href="/">`) on statically rendered pages. The docs and
+  the demo now load `<AdminLteScripts />` before `blazor.web.js`, and the topbar user
+  menu toggle is a `<button>`.
+- **The sidebar stayed open over the new page after navigating on a phone.**
+  `DashboardLayout` now closes it after an interactive navigation below the sidebar
+  breakpoint.
+- **Bootstrap's CSS was loaded twice.** `<adminlte-styles>` and `<AdminLteStyles />`
+  linked `bootstrap.min.css` as well as `adminlte.min.css`, which already contains
+  Bootstrap. The extra link (232 KB) is gone; the file still ships for anyone who
+  links it directly.
+- **Sidebar accessibility.** The sidebar list no longer has `role="menu"` (it is site
+  navigation, not an application menu), matching AdminLTE 4.10.3, and the current
+  link has `aria-current="page"`.
+- **README menu example threw on copy-paste.** It names a `RequireAdmin` policy that
+  was never registered; the example now registers it.
+
+### Changed
+
+- Bundled AdminLTE updated to **4.10.3**.
+
 ## [0.4.0] - 2026-11-17
 
 ### Changed

@@ -20,7 +20,7 @@ ASP.NET Core package and publish it to [nuget.org](https://www.nuget.org/).
 
 The package version is the `<Version>` element in
 `src/ColorlibHQ.AdminLTE.AspNetCore/ColorlibHQ.AdminLTE.AspNetCore.csproj`.
-Update it to the new release version (the port family currently tracks `0.2.0`):
+Update it to the new release version:
 
 ```xml
 <Version>0.2.0</Version>

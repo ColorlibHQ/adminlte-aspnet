@@ -1,8 +1,8 @@
 @* Blazor-friendly equivalent of the <adminlte-styles> tag helper: renders the
-   AdminLTE/Bootstrap stylesheet links plus the no-flash color-mode script.
+   stylesheet links plus the no-flash color-mode script. adminlte.css already
+   contains Bootstrap's CSS, so Bootstrap's own stylesheet is not loaded.
    Use in a Blazor App.razor <head>. (Tag Helpers don't run inside .razor.) *@
 
-<link rel="stylesheet" href="@($"{Base}/vendor/bootstrap/css/bootstrap.min.css")" />
 <link rel="stylesheet" href="@($"{Base}/vendor/bootstrap-icons/font/bootstrap-icons.min.css")" />
 <link rel="stylesheet" href="@($"{Base}/vendor/overlayscrollbars/css/overlayscrollbars.min.css")" />
 <link rel="stylesheet" href="@($"{Base}/css/adminlte{Min}.css")" />

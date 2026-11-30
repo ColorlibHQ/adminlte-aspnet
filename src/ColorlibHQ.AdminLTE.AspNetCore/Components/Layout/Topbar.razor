@@ -37,14 +37,14 @@
             @if (User is not null)
             {
                 <li class="nav-item dropdown user-menu">
-                    <a href="#" class="nav-link dropdown-toggle d-flex align-items-center"
-                       data-bs-toggle="dropdown" aria-expanded="false">
+                    <button type="button" class="nav-link dropdown-toggle d-flex align-items-center"
+                            data-bs-toggle="dropdown" aria-expanded="false">
                         @if (!string.IsNullOrEmpty(User.AvatarUrl))
                         {
                             <img src="@User.AvatarUrl" class="user-image rounded-circle shadow" alt="@User.Name" />
                         }
                         <span class="d-none d-md-inline">@User.Name</span>
-                    </a>
+                    </button>
                     <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                         <li class="user-header text-bg-primary">
                             @if (!string.IsNullOrEmpty(User.AvatarUrl))

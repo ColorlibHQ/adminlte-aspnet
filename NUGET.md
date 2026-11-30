@@ -26,6 +26,12 @@ using ColorlibHQ.AdminLTE.AspNetCore;
 
 builder.Services.AddAdminLte(builder.Configuration);
 builder.Services.AddHttpContextAccessor(); // needed for the sidebar Tag Helper's active state
+
+// The menu example below restricts its "Admin" item to a "RequireAdmin" policy.
+// Register every policy your menu names, or remove "Policy" from the item: an
+// unknown policy throws InvalidOperationException on every page with the sidebar.
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("RequireAdmin", policy => policy.RequireRole("Admin")));
 ```
 
 Define the menu in `appsettings.json`:
@@ -51,9 +57,12 @@ Reference the bundled CSS/JS in `App.razor` and wrap pages in `DashboardLayout`:
 ```razor
 @* App.razor <head> *@
 <AdminLteStyles />
-@* …before </body>, after blazor.web.js *@
+@* …at the end of <body>, BEFORE blazor.web.js *@
 <AdminLteScripts />
+<script src="_framework/blazor.web.js"></script>
 ```
+
+Keep `<AdminLteScripts />` before `blazor.web.js`. AdminLTE's menu groups use `href="#"`, which `<base href="/">` turns into a link to the home page; Blazor leaves a click alone only if AdminLTE has already handled it, so AdminLTE has to load first. The components also re-run AdminLTE's setup after enhanced navigation and after the first interactive render, so the sidebar overlay, scrollbar and collapsed state survive page changes.
 
 ```razor
 @* MainLayout.razor *@

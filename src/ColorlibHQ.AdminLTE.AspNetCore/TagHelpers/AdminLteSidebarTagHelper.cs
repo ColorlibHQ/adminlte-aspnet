@@ -46,7 +46,7 @@ public sealed class AdminLteSidebarTagHelper(
 
         // Menu
         sb.Append("""<div class="sidebar-wrapper"><nav class="mt-2" aria-label="Main navigation">""");
-        sb.Append("""<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" id="navigation">""");
+        sb.Append("""<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" id="navigation">""");
         foreach (var item in menu)
             RenderItem(sb, enc, item, currentPath);
         sb.Append("</ul></nav></div></aside>");
@@ -83,7 +83,8 @@ public sealed class AdminLteSidebarTagHelper(
         var active = IsActive(item, currentPath);
         var target = string.IsNullOrEmpty(item.Target) ? "" : $""" target="{enc.Encode(item.Target)}""";
         sb.Append("""<li class="nav-item">""");
-        sb.Append($"""<a href="{enc.Encode(item.ResolvedHref)}"{target} class="nav-link{(active ? " active" : "")}">""");
+        var state = active ? " class=\"nav-link active\" aria-current=\"page\"" : " class=\"nav-link\"";
+        sb.Append($"""<a href="{enc.Encode(item.ResolvedHref)}"{target}{state}>""");
         AppendIcon(sb, enc, item);
         sb.Append("<p>").Append(enc.Encode(item.Text ?? string.Empty));
         AppendBadge(sb, enc, item);

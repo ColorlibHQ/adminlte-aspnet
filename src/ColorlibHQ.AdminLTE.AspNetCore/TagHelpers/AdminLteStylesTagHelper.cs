@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace ColorlibHQ.AdminLTE.AspNetCore.TagHelpers;
 
 /// <summary>
-/// Emits the <c>&lt;link&gt;</c> tags for Bootstrap, Bootstrap Icons, OverlayScrollbars
-/// and AdminLTE from the package's static web assets, plus a blocking inline script
+/// Emits the <c>&lt;link&gt;</c> tags for Bootstrap Icons, OverlayScrollbars and AdminLTE
+/// (whose stylesheet already contains Bootstrap's CSS) from the package's static web assets, plus a blocking inline script
 /// that applies the persisted color mode before first paint (no theme flash).
 /// Usage in the <c>&lt;head&gt;</c>: <c>&lt;adminlte-styles /&gt;</c>.
 /// </summary>
@@ -23,7 +23,6 @@ public sealed class AdminLteStylesTagHelper : TagHelper
 
         output.Content.SetHtmlContent(
             $$"""
-             <link rel="stylesheet" href="{{Base}}/vendor/bootstrap/css/bootstrap.min.css">
              <link rel="stylesheet" href="{{Base}}/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
              <link rel="stylesheet" href="{{Base}}/vendor/overlayscrollbars/css/overlayscrollbars.min.css">
              <link rel="stylesheet" href="{{Base}}/css/adminlte{{min}}.css">
